@@ -1,0 +1,43 @@
+.env 파일과 실행파일은 같은 폴더에 두시고, 바탕화면에 exe 바로가기만 만들어 주시면 됩니다. 
+
+--- observatory_predict 테이블 생성문 
+CREATE TABLE observatory_predict (
+	seqno serial4 NOT NULL,
+	inform_code varchar NULL,
+	inform_cause varchar NULL,
+	inform_overal varchar NULL,
+	inform_data varchar NULL,
+	inform_grade varchar NULL,
+	data_time varchar NULL,
+	imageurl1 varchar NULL,
+	imageurl2 varchar NULL,
+	imageurl3 varchar NULL,
+	imageurl4 varchar NULL,
+	imageurl5 varchar NULL,
+	CONSTRAINT predict_duple UNIQUE (inform_code, inform_data, data_time)
+);
+
+
+# 타임존 (기본: Asia/Seoul)  수정 안함
+TIMEZONE=Asia/Seoul
+
+# cron 스케줄 (초 분 시 일 월 요일) — 기본: 매일 09:00 (초까지 사용)   수정 안함
+# 예) 매 5분: "0 */5 * * * *" / 매일 07:30: "0 30 7 * * *"   
+CRON_SCHEDULE=0 0 9 * * *
+
+# 첫 실행 시 즉시 1회 실행할지 여부 (true/false, 기본 true)    수정 안함
+RUN_IMMEDIATELY=true
+
+# ── PostgreSQL 접속 정보  내부에서 pg_dsn 생성하느냐, env에서 생성하느냐의 차이일뿐, pg_dsn 사용하시면 됩니다. 
+# 1) DSN 한 줄로 설정 (우선 사용)  YjtechCo130701!@#!$ 을 그대로 쓰면 @ 에서 파싱에러나서, 인코딩한 문자열로 사용함. 
+# 운영 서버의 db 패스워드는 o31508004! 라서 문제 없음.      
+#  PG_DSN=postgres://pg_userid:pg_password@db_ip:db_port/database?sslmode=disable 
+PG_DSN=postgres://youngjindatacenter:YjtechCo130701%21%40%23%21%24@15.165.7.44:5432/daejeon?sslmode=disable
+
+# 2) 개별 항목으로 설정 (PG_DSN 비어있으면 조합해서 사용)
+PG_HOST=localhost
+PG_PORT=15432
+PG_USER=postgres
+PG_PASSWORD=o31508004!
+PG_DATABASE=postgres
+PG_SSLMODE=disable

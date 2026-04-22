@@ -1,0 +1,25 @@
+# 빌드 결과물
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# 테스트 캐시
+*.test
+*.out
+
+# Go workspace
+go.work.sum
+
+# 환경변수 (보안!)
+.env
+.env.local
+
+# 의존성 (vendor 사용 안 할 경우)
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp

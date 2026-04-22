@@ -23,3 +23,5 @@ vendor/
 .idea/
 .vscode/
 *.swp
+
+.DS_Store
